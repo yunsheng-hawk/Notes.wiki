@@ -1,0 +1,16 @@
+1.首先，利用appfuse生成项目框架:bookOnLine
+ 1.1 http://appfuse.org/display/APF/AppFuse+QuickStart，选择spring mvc，生成下面的执行字符串
+ 1.2 mvn archetype:generate -B -DarchetypeGroupId=org.appfuse.archetypes -DarchetypeArtifactId=appfuse-basic-spring-archetype -DarchetypeVersion=2.2.1 -DgroupId=me.huysh.demo -DartifactId=bookOnline -DarchetypeRepository=http://oss.sonatype.org/content/repositories/appfuse
+2.运行自动生成的项目
+ 2.1 首先需要修改pom.xml，将其中的数据库（这里是mysql）的用户口令之类的设置正确
+ 2.2 继续修改pom.xml，找到出现“ApplicationResources*”字样的地方，在下面的<filtering>true</filtering>前加上excludes
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <excludes>
+                    <exclude>*_zh*.properties</exclude>
+                </excludes>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+ 2.2 mvn jetty:run，此时应该可以出现login页面已经基本的框架页面了
