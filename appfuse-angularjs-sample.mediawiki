@@ -1,9 +1,14 @@
-1.首先，利用appfuse生成项目框架:bookOnLine
- 1.1 http://appfuse.org/display/APF/AppFuse+QuickStart，选择spring mvc，生成下面的执行字符串
- 1.2 mvn archetype:generate -B -DarchetypeGroupId=org.appfuse.archetypes -DarchetypeArtifactId=appfuse-basic-spring-archetype -DarchetypeVersion=2.2.1 -DgroupId=me.huysh.demo -DartifactId=bookOnline -DarchetypeRepository=http://oss.sonatype.org/content/repositories/appfuse
-2.运行自动生成的项目
- 2.1 首先需要修改pom.xml，将其中的数据库（这里是mysql）的用户口令之类的设置正确
- 2.2 继续修改pom.xml，找到出现“ApplicationResources*”字样的地方，在下面的<filtering>true</filtering>前加上excludes
+1.前提，假设系统已经安装有下面的开发环境
+ 1.1 JDK， 推荐1.7+
+ 1.2 Eclipse，推荐STS（或者Eclipse + STS plugin）
+ 1.3 Maven，推荐3.0.5+
+ 1.4 配置M2Eclipse（STS已经集成了）和Maven，需要的话，还可以配置Maven的调试环境
+2.首先，利用appfuse生成项目框架:bookOnLine
+ 2.1 http://appfuse.org/display/APF/AppFuse+QuickStart，选择spring mvc，生成下面的执行字符串
+ 2.2 mvn archetype:generate -B -DarchetypeGroupId=org.appfuse.archetypes -DarchetypeArtifactId=appfuse-basic-spring-archetype -DarchetypeVersion=2.2.1 -DgroupId=me.huysh.demo -DartifactId=bookOnline -DarchetypeRepository=http://oss.sonatype.org/content/repositories/appfuse
+3.运行自动生成的项目
+ 3.1 首先需要修改pom.xml，将其中的数据库（这里是mysql）的用户口令之类的设置正确
+ 3.2 继续修改pom.xml，找到出现“ApplicationResources*”字样的地方，在下面的<filtering>true</filtering>前加上excludes，解决中文乱码问题
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
@@ -13,4 +18,111 @@
                 <filtering>true</filtering>
             </resource>
         </resources>
- 2.2 mvn jetty:run，此时应该可以出现login页面已经基本的框架页面了
+ 3.2 mvn jetty:run，此时应该可以出现login页面已经基本的框架页面了
+4.修改自动生成的项目以便进行二次开发
+ 4.1 导入Appfuse自身的代码， mvn appfuse:full-source
+ 4.2 修改pom.xml，补齐一些依赖jar包的必要版本号，例如
+        <!-- Properties calculated by AppFuse when running full-source plugin -->
+        <acegijsf.version>1.1.3</acegijsf.version>
+        <ajax4jsf.version>1.0.6</ajax4jsf.version>
+        <asm.version>2.2.3</asm.version>
+        <aspectj.version>1.6.10</aspectj.version>
+        <cargo.version>1.2.4</cargo.version>
+        <commons.lang.version>2.6</commons.lang.version>
+        <commons.beanutils.version>1.8.3</commons.beanutils.version>
+        <commons.collections.version>3.2.1</commons.collections.version>
+        <commons.dbcp.version>1.3</commons.dbcp.version>
+        <commons.fileupload.version>1.2.2</commons.fileupload.version>
+        <commons.io.version>1.3.2</commons.io.version>
+        <cxf.version>2.7.1</cxf.version>
+        <displaytag.version>1.2</displaytag.version>
+        <dwr.version>2.0.3</dwr.version>
+        <ehcache.version>2.6.2</ehcache.version>
+        <ehcache.web.version>2.0.4</ehcache.web.version>
+        <el.version>1.2</el.version>
+        <hibernate.version>4.1.8.Final</hibernate.version>
+        <hibernate.entitymanager.version>4.1.8.Final</hibernate.entitymanager.version>
+        <hibernate.search.version>4.1.1.Final</hibernate.search.version>
+        <javamail.version>1.4.1</javamail.version>
+        <jetty.version>8.1.8.v20121106</jetty.version>
+        <jsf.version>2.1.9</jsf.version>
+        <mockito.version>1.9.5</mockito.version>
+        <jpa.version>2.0-cr-1</jpa.version>
+        <jsp.version>2.1</jsp.version>
+        <jstl.version>1.2</jstl.version>
+        <junit.version>4.10</junit.version>
+        <log4j.version>1.2.17</log4j.version>
+        <primefaces.version>3.4</primefaces.version>
+        <servlet.version>2.5</servlet.version>
+        <shale.version>1.0.5</shale.version>
+        <sitemesh.version>2.4.2</sitemesh.version>
+        <slf4j.version>1.6.1</slf4j.version>
+        <spring.version>3.2.0.RELEASE</spring.version>
+        <spring.security.version>3.1.3.RELEASE</spring.security.version>
+        <springmodules.validation.version>0.8</springmodules.validation.version>
+        <struts.version>2.3.8</struts.version>
+        <struts.menu.version>2.4.3</struts.menu.version>
+        <tapestry.version>5.3.6</tapestry.version>
+        <urlrewrite.version>3.1.0</urlrewrite.version>
+        <velocity.version>1.4</velocity.version>
+        <webtest.version>3.0</webtest.version>
+        <wiser.version>1.2</wiser.version>
+        <bootstrap.version>2.2.1</bootstrap.version>
+        <wicket.version>6.3.0</wicket.version>
+        <wicketstuff.version>${wicket.version}</wicketstuff.version>
+ 4.3 导入eclipse（maven项目），可以选择忽略pom.xml带来的3个小错误（题外话，尽可能搭建自己的maven服务器，另外，也可以在maven的conf中加入中国站点的mirror，从而减轻从maven主repository下载代码的痛苦。。。）
+ 4.4 至此，一个基于appfuse的快速开发环境就算是搭建完毕了，下面可以试试一个基本的CRUD，领略下appfuse的威力
+5. 小试appfuse的代码生成威力，定义一个Entity：Book，利用appfuse自动生成Book的增删改查
+ 5.1 定义Book如下：
+@Entity
+@Table(name="demo_book")
+public class Book extends BaseObject {
+	
+	@Id
+	@GeneratedValue(strategy=GenerationType.AUTO)
+	private Long id;
+	
+	private String name;
+	private String author;
+	private String description;
+}
+然后，自动生成getter/setter，toString(), hashCode()和equals()方法，增加serialVersionUID
+ 5.2 mvn appfuse:gen -Dentity=Book，会自动生成必要的Controller文件，jsp，测试数据，测试代码，资源文件等（必须木有中文的，需要手动修改）
+ 5.3 运行 mvn jetty:run -Dmaven.test.skip=true，可以看到主页上已经自动生成Book List菜单了，master/detail页面也一应俱全
+ 5.4 默认情况下appfuse不会生成BookDao， BookManager接口和实现类，而是在applicationContext.xml中生成下面的语句：
+    <bean id="bookManager" class="me.huysh.demo.service.impl.GenericManagerImpl">
+        <constructor-arg>
+            <bean class="me.huysh.demo.dao.hibernate.GenericDaoHibernate">
+                <constructor-arg value="me.huysh.demo.model.Book"/>
+            </bean>
+        </constructor-arg>
+    </bean>
+    有时候（应该说大多时候）我们并不能满足与这种Generic的manager/dao，而是需要加入一些特定的方法，这时就需要用另外一种方式来显式的创建这些manager/dao代码，从而便于我们定制化。做法很简单，修改pom.xml文件，找到<amp.genericCore>，修改为false即可
+ 5.5 重新生成Book相关的文件
+  mvn appfuse:remove -Dentity=Book
+  mvn appfuse:gen -Dentity=Book
+ 5.6 运行mvn jetty:run，效果与5.3没区别
+---------下面开始集成angularJS（关于angularJS，建议去官网花半天时间把tutorial和develop guide走一遍，基本就了解的大概了）
+6. 改造appfuse自动生成的代码，只用后端代码（entity，dao，service以及controller），提供Restful的api
+ 6.1 删除之前生成的代码, mvn appfuse:remove -Dentity=Book
+ 6.2 将Book的定义添加到hibernate的cfg文件（如果没有的话），运行mvn hibernate3:hbm2ddl(注，可以更改hibernate cfg文件的头以便offline场景下工作，否则会可能因为DTD文件解析出错而影响hbm2ddl的运行）
+ 6.3 定义BookDao/BookManager以及实现类，如下：
+public interface BookDao extends GenericDao<Book, Long> {
+}
+
+@Repository("bookDao")
+public class BookDaoHibernate extends GenericDaoHibernate<Book, Long> {
+	public BookDaoHibernate() {
+		super(Book.class);
+	}
+}
+
+public interface BookManager extends GenericManager<Book, Long>{
+
+}
+
+@Service("bookManager")
+public class BookManagerImpl extends GenericManagerImpl<Book, Long> implements BookManager {
+	@Autowired
+	private BookDao bookDao;
+}
