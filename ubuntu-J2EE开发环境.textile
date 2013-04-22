@@ -21,3 +21,14 @@ sudo update-alternatives --install /usr/bin/javap javap /opt/java/jdk1.7.0_09/bi
   sudo cp  ~/download/eclipse_full.tar.gz .
   sudo tar -xvf eclipse_full.tar.gz 
 5.配置快捷方式
+cd /usr/share/applications
+sudo gedit eclipse.desktop
+加入下面的内容：
+[Desktop Entry]
+Version=1.0
+Name=eclipse
+Exec=/opt/java/eclipse/eclipse
+Terminal=false
+Icon=/opt/java/eclipse/icon.xpm
+Type=Application
+Categories=Development
