@@ -32,3 +32,13 @@ Terminal=false
 Icon=/opt/java/eclipse/icon.xpm
 Type=Application
 Categories=Development
+6.安装maven
+cd /opt/java/
+sudo cp ~/download/apache-maven-3.0.5-bin.tar.gz .
+sudo tar -xvf apache-maven-3.0.5-bin.tar.gz 
+打开bashrc， gedit ~/.bashrc，加入下面内容到文件最后：
+export M2_HOME=/opt/java/apache-maven-3.0.5
+export M2=$M2_HOME/bin
+export MAVEN_OPTS="-Xms256m -Xmx512m"
+export PATH=$M2:$PATH
+然后，运行source ~/.bashrc
