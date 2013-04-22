@@ -1,17 +1,23 @@
-1.安装Ubuntu，这里是12.10 Desktop 64Bit版本;
-2.安装JDK：
-  2.1 下载JDK1.7u9
-  2.2 解压缩： sudo tar -xvf xxxx.tar
-3.设置环境变量：
+下面步骤描述从新安装的ubuntu上配置jdk，eclipse的过程，之前需要下载相应的jdk和eclipse，这里选用的使jdk1.7u9和已经集成了常用plugin的eclipse，步骤如下：
+1.安装JDK：
+ cd /opt/java/
+ sudo cp ~/download/jdk-7u9-linux-x64.tar.gz .
+ sudo tar -xvf jdk-7u9-linux-x64.tar.gz
+2.设置环境变量：
   打开bashrc， gedit ~/.bashrc，加入下面内容到文件最后：
     export JAVA_HOME=/opt/java/jdk1.7.0_09
     export JRE_HOME=${JAVA_HOME}/jre  
     export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib  
     export PATH=${JAVA_HOME}/bin:$PATH  
   使环境变量生效，source ~/.bashrc
-4. 配置jdk：
+3. 配置jdk：
 sudo update-alternatives --install /usr/bin/java java /opt/java/jdk1.7.0_09/bin/java 300  
 sudo update-alternatives --install /usr/bin/javac javac /opt/java/jdk1.7.0_09/bin/javac 300  
 sudo update-alternatives --install /usr/bin/jar jar /opt/java/jdk1.7.0_09/bin/jar 300   
 sudo update-alternatives --install /usr/bin/javah javah /opt/java/jdk1.7.0_09/bin/javah 300   
 sudo update-alternatives --install /usr/bin/javap javap /opt/java/jdk1.7.0_09/bin/javap 300
+4.解压缩eclipse
+  cd /opt/java/
+  sudo cp  ~/download/eclipse_full.tar.gz .
+  sudo tar -xvf eclipse_full.tar.gz 
+5.配置快捷方式
