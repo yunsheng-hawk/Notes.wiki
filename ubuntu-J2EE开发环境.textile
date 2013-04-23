@@ -1,4 +1,6 @@
-下面步骤描述从新安装的ubuntu上配置jdk，eclipse的过程，之前需要下载相应的jdk和eclipse，这里选用的使jdk1.7u9和已经集成了常用plugin的eclipse，步骤如下：
+下面步骤描述从新安装的Ubuntu上搭建通用的J2ee开发环境的过程。
+一、JDK
+以目前最新的JDK1.7u9为例说明。
 1.安装JDK：
  cd /opt/java/
  sudo cp ~/download/jdk-7u9-linux-x64.tar.gz .
@@ -16,6 +18,8 @@ sudo update-alternatives --install /usr/bin/javac javac /opt/java/jdk1.7.0_09/bi
 sudo update-alternatives --install /usr/bin/jar jar /opt/java/jdk1.7.0_09/bin/jar 300   
 sudo update-alternatives --install /usr/bin/javah javah /opt/java/jdk1.7.0_09/bin/javah 300   
 sudo update-alternatives --install /usr/bin/javap javap /opt/java/jdk1.7.0_09/bin/javap 300
+二、Eclipse+Plugin
+由于spring+maven已经成为j2ee开发的事实上的标准，因此直接使用集成了STS（Spring toolkit suite)的eclipse Juno。
 4.解压缩eclipse
   cd /opt/java/
   sudo cp  ~/download/eclipse_full.tar.gz .
@@ -32,6 +36,7 @@ Terminal=false
 Icon=/opt/java/eclipse/icon.xpm
 Type=Application
 Categories=Development
+三、maven
 6.安装maven
 cd /opt/java/
 sudo cp ~/download/apache-maven-3.0.5-bin.tar.gz .
@@ -42,3 +47,6 @@ export M2=$M2_HOME/bin
 export MAVEN_OPTS="-Xms256m -Xmx512m"
 export PATH=$M2:$PATH
 然后，运行source ~/.bashrc
+打开eclipse的首选项，在maven->installations添加刚安装的外部maven的location
+7.配置maven的安装调试
+
