@@ -1,0 +1,54 @@
+注：安装基于Linux + Mysql5.6.10 64bit二进制压缩包进行。
+准备工作，在用户根目录（～）下放入下面安装时用到的文件：
+1)ActivePerl-5.16.3.1603-x86_64-linux-glibc-2.3.5-296746.tar.gz
+2)mysql-5.6.10-linux-glibc2.5-x86_64.tar.gz
+3)my.cnf
+其中my.cnf内容如下：
+[mysqld_multi]
+mysqld     = /usr/local/mysql/bin/mysqld_safe
+mysqladmin = /usr/local/mysql/bin/mysqladmin
+
+#此处的用户名密码应该可以访问全部的instance，并具有shutdown的权限，这里简单起见直接用root了（部署时应该给每个instance创建一个该账户）
+user       = root
+password   = passwd
+
+[mysqld1]
+pid-file   = /opt/data/mysql01.pid
+socket     = /opt/data/mysql01.sock
+port       = 3306
+datadir    = /opt/data/mysql01
+user       = mysql
+
+[mysqld2]
+pid-file   = /opt/data/mysql02.pid
+socket     = /opt/data/mysql02.sock
+port       = 3307
+datadir    = /opt/data/mysql02
+user       = mysql
+
+接下来一步步安装：
+1.安装mysql服务
+sudo groupadd mysql
+sudo useradd -r -g mysql mysql
+cd /opt
+sudo tar zxvf ~/mysql-5.6.10-linux-glibc2.5-x86_64.tar.gz
+cd /usr/local  
+sudo ln -s /opt/mysql-5.6.10-linux-glibc2.5-x86_64 mysql
+sudo ln -s /usr/local/mysql/bin/* /usr/local/bin/
+cd mysql
+sudo chown -R mysql:mysql .
+2.初始化实例1、2
+sudo mkdir -p /opt/data/mysql01 /opt/data/mysql02
+sudo chown -R mysql:mysql /opt/data/
+（如果本机没有安装Perl，则需要单独安装，下面以ActivePerl-5.16.3安装为例：
+cd /opt
+sudo tar -xvf ~/ActivePerl-5.16.3.1603-x86_64-linux-glibc-2.3.5-296746.tar.gz
+cd ActivePerl-5.16.3.1603-x86_64-linux-glibc-2.3.5-296746
+sudo sh install.sh
+sudo ln -s /opt/ActivePerl-5.16/bin/perl /usr/bin/
+cd /usr/local/mysql/
+）
+sudo scripts/mysql_install_db --user=mysql --datadir=/opt/data/mysql01
+sudo scripts/mysql_install_db --user=mysql --datadir=/opt/data/mysql02
+
+3.主从复制配置
