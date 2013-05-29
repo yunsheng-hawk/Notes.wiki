@@ -1,4 +1,4 @@
-注：安装基于Linux + Mysql5.6.10 64bit二进制压缩包进行。
+注：安装基于Linux + Mysql5.6.10 64bit二进制压缩包进行，root用户。
 准备工作，在用户根目录（～）下放入下面安装时用到的文件：
 1)ActivePerl-5.16.3.1603-x86_64-linux-glibc-2.3.5-296746.tar.gz
 2)mysql-5.6.10-linux-glibc2.5-x86_64.tar.gz
@@ -10,7 +10,7 @@ mysqladmin = /usr/local/mysql/bin/mysqladmin
 
 #此处的用户名密码应该可以访问全部的instance，并具有shutdown的权限，这里简单起见直接用root了（部署时应该给每个instance创建一个该账户）
 user       = root
-password   = passwd
+password   = passwd #此处密码要与后面mysqladmin设置的root密码一致
 
 [mysqld1]
 pid-file   = /opt/data/mysql01.pid
@@ -28,27 +28,55 @@ user       = mysql
 
 接下来一步步安装：
 1.安装mysql服务
-sudo groupadd mysql
-sudo useradd -r -g mysql mysql
+groupadd mysql
+useradd -r -g mysql mysql
 cd /opt
-sudo tar zxvf ~/mysql-5.6.10-linux-glibc2.5-x86_64.tar.gz
+tar zxvf ~/mysql-5.6.10-linux-glibc2.5-x86_64.tar.gz
 cd /usr/local  
-sudo ln -s /opt/mysql-5.6.10-linux-glibc2.5-x86_64 mysql
-sudo ln -s /usr/local/mysql/bin/* /usr/local/bin/
+ln -s /opt/mysql-5.6.10-linux-glibc2.5-x86_64 mysql
+ln -s /usr/local/mysql/bin/* /usr/local/bin/
 cd mysql
-sudo chown -R mysql:mysql .
+chown -R mysql:mysql .
+
 2.初始化实例1、2
-sudo mkdir -p /opt/data/mysql01 /opt/data/mysql02
-sudo chown -R mysql:mysql /opt/data/
+mkdir -p /opt/data/mysql01 /opt/data/mysql02
+chown -R mysql:mysql /opt/data/
 （如果本机没有安装Perl，则需要单独安装，下面以ActivePerl-5.16.3安装为例：
 cd /opt
-sudo tar -xvf ~/ActivePerl-5.16.3.1603-x86_64-linux-glibc-2.3.5-296746.tar.gz
+tar -xvf ~/ActivePerl-5.16.3.1603-x86_64-linux-glibc-2.3.5-296746.tar.gz
 cd ActivePerl-5.16.3.1603-x86_64-linux-glibc-2.3.5-296746
-sudo sh install.sh
-sudo ln -s /opt/ActivePerl-5.16/bin/perl /usr/bin/
+sh install.sh
+ln -s /opt/ActivePerl-5.16/bin/perl /usr/bin/
 cd /usr/local/mysql/
 ）
-sudo scripts/mysql_install_db --user=mysql --datadir=/opt/data/mysql01
-sudo scripts/mysql_install_db --user=mysql --datadir=/opt/data/mysql02
+scripts/mysql_install_db --user=mysql --datadir=/opt/data/mysql01
+scripts/mysql_install_db --user=mysql --datadir=/opt/data/mysql02
+
+cp ~/my.cnf /etc/my.cnf
+
+mysqld --port=3306 --datadir=/opt/data/mysql01 --socket=/opt/data/mysql01.sock --user=mysql &
+mysqladmin -uroot password 'passwd' --socket=/opt/data/mysql01.sock
+
+mysqld --port=3307 --datadir=/opt/data/mysql02 --socket=/opt/data/mysql02.sock --user=mysql &
+mysqladmin -uroot password 'passwd' --socket=/opt/data/mysql02.sock
+
+mysqld_multi stop
 
 3.主从复制配置
+为了便于以后局域网内访问，建议在两个db实例中均加上远程访问的user，例如：
+grant all privileges on *.* to 'admin'@'%' identified by 'passwd' with grant option;
+flush privileges;
+这样就可以远程登录这两个实例并进行操作了。
+
+登录master实例：
+mysql -h192.168.0.155 -uadmin -p --port=3306
+show master status;
+(因为my.cnf中已经提前配置了打开二进制日志，因此可以直接看到master的状态；且此时最好对库加上锁，防止有新的操作)
+
+登录slave实例：
+mysql -h192.168.0.155 -uadmin -p --port=3307
+change master to master_host='192.168.0.155', master_port=3306, master_user='root', master_password='passwd', master_log_file='master.000002', master_log_pos=120;
+（上面的log_file， log_pos要与上一步骤的show master status显示的一致）
+start slave;
+show slave status\G;
+(Slave_IO_Running和Slave_SQL_Running都是Yes表示工作正常)
