@@ -18,22 +18,23 @@
 
    定义一个单独的File Appender：
 
-<appender name="SQL" class="org.apache.log4j.RollingFileAppender">
-<param name="File" value="/var/log/tomcat/alpha.sql.log" />
-<param name="Append" value="true" />
-<param name="MaxFileSize" value="10240000" />
-<param name="MaxBackupIndex" value="10" />
-<layout class="org.apache.log4j.PatternLayout">
-<param name="ConversionPattern" value="%p, %d{yyyy-MM-dd HH:mm:ss} %c{1}.%M(%L) | %m%n" />
-</layout>
-</appender>  
+    <appender name="SQL" class="org.apache.log4j.RollingFileAppender">
+    <param name="File" value="/var/log/tomcat/alpha.sql.log" />
+    <param name="Append" value="true" />
+    <param name="MaxFileSize" value="10240000" />
+    <param name="MaxBackupIndex" value="10" />
+    <layout class="org.apache.log4j.PatternLayout">
+    <param name="ConversionPattern" value="%p, %d{yyyy-MM-dd HH:mm:ss} %c{1}.%M(%L) | %m%n" />
+    </layout>
+    </appender>  
 
-   然后定义一个logger：
-<logger name="jdbc.sqlonly" additivity="false">
-   <level value="info"/>
-   <appender-ref ref="CONSOLE"/>
-   <appender-ref ref="SQL"/>
-</logger>
+   然后定义一个logger：  
+   
+    <logger name="jdbc.sqlonly" additivity="false">
+        <level value="info"/>
+    	<appender-ref ref="CONSOLE"/>
+    	<appender-ref ref="SQL"/>
+    </logger>
 
 4.其他可以将上面的logger换成jdbc.sqltiming，这样打印sql的同时还会打印该条sql的执行时间；
 
